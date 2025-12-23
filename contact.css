@@ -1,0 +1,215 @@
+/* Reset and font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background-color: rgb(255, 253, 249);
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Brand Name */
+.brand {
+    font-size: 32px;
+    color: #E23744;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Nav Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #060606;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #E23744;
+}
+/* ================= RESPONSIVE NAVBAR ONLY ================= */
+
+/* hide checkbox */
+#menu {
+    display: none;
+}
+
+/* menu icon default hide */
+.menu-icon {
+    display: none;
+    cursor: pointer;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+
+    /* navbar padding adjust */
+    .navbar {
+        padding: 15px 25px;
+    }
+
+    /* show menu icon */
+    .menu-icon {
+        display: block;
+    }
+
+    /* hide links */
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+
+        padding: 20px 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+        display: none;
+    }
+
+    /* checkbox checked → show menu */
+    #menu:checked ~ .nav-links {
+        display: flex;
+    }
+}
+
+
+/* Hide checkbox */
+#menu {
+    display: none;
+}
+
+/* Hamburger menu icon */
+.menu-icon {
+    display: none;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    /* Adjust navbar padding */
+    .navbar {
+        padding: 15px 25px;
+    }
+
+    /* Show menu icon */
+    .menu-icon {
+        display: block;
+    }
+
+    /* Hide links by default */
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        display: none;
+        border-top: 1px solid #eee;
+    }
+
+    /* Show menu when checked */
+    #menu:checked ~ .nav-links {
+        display: flex;
+    }
+}
+
+/* ================= CONTACT SECTION ================= */
+.contact-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.contact-container h1 {
+    font-size: 32px;
+    color: #d42828;
+    margin-bottom: 10px;
+}
+
+.contact-container p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Contact Form */
+.contact-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.contact-box label {
+    text-align: left;
+    font-weight: 500;
+    color: #333;
+}
+
+.contact-box input,
+.contact-box textarea {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    width: 100%;
+}
+
+.contact-box textarea {
+    resize: vertical;
+    height: 100px;
+}
+
+.contact-box button {
+    background: #d42828;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-box button:hover {
+    background: #a81414;
+}

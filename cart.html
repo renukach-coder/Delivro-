@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+<style>
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+th { background-color: #f2f2f2; }
+button { padding: 4px 8px; margin: 0 2px; }
+
+</style>
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="left">
+        <h1 class="brand">Delivro</h1>
+    </div>
+
+    <!-- Mobile menu checkbox -->
+    <input type="checkbox" id="menu">
+
+    <!-- Menu icon -->
+    <label for="menu" class="menu-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 -960 960 960">
+            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+        </svg>
+    </label>
+
+    <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./fruits.html">Fruits</a></li>
+        <li><a href="./vegatables.html">Vegatables</a></li>
+        <li><a href="./DryFruits.html">DryFruits</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="./cart.html">Cart</a></li>
+
+    </ul>
+</nav>
+
+
+<h1>Your Cart</h1>
+
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Subtotal</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="cartBody"></tbody>
+</table>
+
+<h2>Total: ₹<span id="total">0</span></h2>
+
+<script>
+function displayCart() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let tbody = document.getElementById('cartBody');
+    tbody.innerHTML = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        let subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        let tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${item.name}</td>
+            <td>₹${item.price}</td>
+            <td>${item.quantity}</td>
+            <td>₹${subtotal}</td>
+            <td>
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+                <button onclick="changeQuantity(${index}, -1)">-</button>
+                <button onclick="removeItem(${index})">Remove</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById('total').innerText = total;
+}
+
+function changeQuantity(index, delta) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart[index].quantity += delta;
+    if (cart[index].quantity < 1) {
+        cart.splice(index, 1); // remove if quantity < 1
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    displayCart();
+}
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    displayCart();
+}
+
+// Show cart on page load
+displayCart();
+</script>
+
+</body>
+</html>
